@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Application de calcul des plus courts chemins avec Bellman-Ford.">
+  <title>Bellman-Ford — Plus courts chemins</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="hero">
+      <div class="eyebrow">ALGORITHMES · THÉORIE DES GRAPHES</div>
+      <h1>Bellman-Ford</h1>
+      <p>Calcule les plus courts chemins depuis un sommet source, accepte les poids négatifs et détecte les cycles de poids négatif.</p>
+    </header>
+
+    <section class="panel input-panel" aria-labelledby="input-title">
+      <div class="section-heading">
+        <div>
+          <h2 id="input-title">Description du graphe</h2>
+          <p>Une arête par ligne : <code>départ arrivée poids</code></p>
+        </div>
+        <button id="sample-button" class="button button-secondary" type="button">Charger l'exemple</button>
+      </div>
+
+      <label for="graph-input">Arêtes du graphe</label>
+      <textarea id="graph-input" spellcheck="false" rows="9" placeholder="A B 4&#10;A C 2&#10;B C -3&#10;B D 2&#10;C D 3&#10;D B 1"></textarea>
+      <p class="hint">Les espaces et tabulations sont acceptés. Les lignes vides et celles commençant par # sont ignorées.</p>
+
+      <div class="controls">
+        <div class="source-field">
+          <label for="source-input">Nœud source <span class="optional">(facultatif)</span></label>
+          <input id="source-input" type="text" placeholder="Par défaut : premier nœud">
+        </div>
+        <button id="run-button" class="button button-primary" type="button">Calculer les plus courts chemins</button>
+      </div>
+      <div id="error-message" class="message error" role="alert" hidden></div>
+    </section>
+
+    <section id="results-section" class="panel results-panel" aria-labelledby="results-title" hidden>
+      <div class="section-heading">
+        <div>
+          <div class="eyebrow">RÉSULTATS DU CALCUL</div>
+          <h2 id="results-title">Plus courts chemins</h2>
+          <p id="source-description"></p>
+        </div>
+        <span id="status-badge" class="status-badge"></span>
+      </div>
+      <div id="warning-message" class="message warning" role="status" hidden></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Destination</th><th>Distance minimale</th><th>Chemin complet</th><th>État</th></tr>
+          </thead>
+          <tbody id="results-body"></tbody>
+        </table>
+      </div>
+      <div class="complexity">
+        <strong>Complexité temporelle</strong>
+        <span>O(V × E)</span>
+        <small>V = nombre de sommets · E = nombre d'arêtes</small>
+      </div>
+    </section>
+
+    <footer>
+      <p>Implémentation native de Bellman-Ford en JavaScript — aucune bibliothèque externe.</p>
+    </footer>
+  </main>
+</body>
+</html>
